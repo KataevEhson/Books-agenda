@@ -11,7 +11,6 @@ from rest_framework.permissions import IsAdminUser, IsAuthenticated
 
 
 class CategoryViewSet(ModelViewSet):
-    permission_classes = [IsAuthenticated, IsAdminUser]
 
     queryset = Category.objects.all()
     serializer_class = CategorySerializer

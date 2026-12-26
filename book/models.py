@@ -6,6 +6,19 @@ from django.contrib.auth.models import User
 
 
 
+
+
+
+
+
+class ProfileUser(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    about = models.TextField()
+
+
+
+
+
 class Category(models.Model):
     name = models.CharField()
 
@@ -26,8 +39,7 @@ class Request(models.Model):
     MY_ACTIONS = [
     ('wait', 'wait'),
     ('yes', 'yes'),
-    ('no', 'no'),
-    ]
+    ('no', 'no'),]
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
